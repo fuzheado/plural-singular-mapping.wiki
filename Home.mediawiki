@@ -1,26 +1,31 @@
+by Andrew Lih, Wikipedia User:Fuzheado
+
 == Overview ==
-These are some coding tests to transform a list of artistic terms from plural to singular so that they can be used in OpenRefine reconciliation with Wikidata. Result: I was able  (by Andrew Lih, User:Fuzheado)
+These are some tests to transform a list of artistic terms from plural to singular so that they can be used in OpenRefine reconciliation with Wikidata. 
+
+Result: I was able to get much better results using lowercase/singular terms in reconciliation and detail a way to do this within OpenRefine and a locally installed python module.
 
 == Background == 
 In the GLAM (galleries, libraries, archives, museums) domain, popular art vocabularies typically use plural (and/or capitalized) terms, such as "Mice" vs "mouse" or "Tapestries" vs "tapestry."
 
-When these plural and capped terms are used in OpenRefine to reconcile/match against Wikidata labels, the results are pretty unsatisfactory as they tend to erroneously match proper nouns, such as titles of artworks or geographical locations rather than the general term. 
+When these capitalized/plural terms are used in OpenRefine to match/reconcile against Wikidata labels, the results are pretty unsatisfactory as they tend to erroneously match proper nouns, such as titles of artworks or place names rather than the general term we desire.
 
-For example, using "Boys" in Wikidata reconciliation brings back as top matches:
+For example, using "Boys" rather than "boy" in Wikidata reconciliation brings back these poor matches:
 
 * Boys (Summertime Love)
 * Boys anti-tank rifle
 * Boys, a 1996 film by Stacy Cochran
 
-None of the 25 matches were the desired match of "boy" in Wikidata, Q3010, or "young male human." The issue is two-fold – OpenRefine reconciliation takes upper and lowercase into account, so the plural form is causing a miss in Wikidata matching.
+None of the 25 matches were the desired match of "boy" in Wikidata, Q3010, or "young male human." The issue is two-fold – OpenRefine reconciliation takes upper and lowercase into account, so the plural form is not doing well in Wikidata matching to the general terms we want.
 
-A solution to downcase and make the terms singular would likely yield better results but is nontrivial. One cannot simply drop any given "s" to make a word singular (as with the "Mice" vs "mouse" or "Tapestries" vs "tapestry" examples) and downcasing everything may lead to proper nouns matching poorly (such as "Mesquite" vs "mesquite"). However, if we know the vocabulary contains a minimum of proper nouns, the lowerase/singular transformation is likely a net positive.
+A solution to make the terms lowercase/singular would likely yield better results but is nontrivial. One cannot simply drop any "s" to make a word singular (as with the "Mice" vs "mouse" or "Tapestries" vs "tapestry" examples) and downcasing everything may lead to proper nouns matching poorly (such as "Mesquite" vs "mesquite"). However, if we know the vocabulary contains a minimum of proper nouns, the lowercase/singular transformation is likely a net positive.
 
-As an experiment, I had a museum keyword set in capitalized/plural form and ran a Python script using the CLIPS pattern Python library (https://www.clips.uantwerpen.be/pattern) to transform them to lowercase/singular. The pattern module does a good job of intelligently turning plural English terms into singular (ie. "scarves" to "scarf"). After running the terms through the transformation (see list.txt in this repo), the results of reconciliation were much improved. On the vast majority of matches, the desired match was in the top three returned results which opens the door to limiting the reconciliation at 10 matches, versus the default 25. This results in Wikidata reconciliation taking less than an hour for 1000 terms, versus more than 2 hours with the terms in their capitalized/plural state. So not only are the matches better, but it helps shorten the time needed for reconciliation.
+== Experiment ==
+As an experiment, I had a museum keyword set of 1000 terms in capitalized/plural form and ran a Python script using the CLIPS pattern library (https://www.clips.uantwerpen.be/pattern) to transform them to lowercase/singular. The pattern module does a good job of intelligently turning plural English terms into singular (ie. "scarves" to "scarf") though it does have some minor errors (e.g. "cross" to "cros"). After running the terms through the transformation (see list.txt in this repo), the results of reconciliation were much improved. On the vast majority of terms, the desired match was in the top three returned results which allows us to limit the reconciliation at 10 matches, versus the default 25. This results in Wikidata reconciliation taking less than an hour for 1000 terms, versus more than 2 hours with the terms in their capitalized/plural state. So not only are the matches better, but it helps shorten the time needed for reconciliation.
 
 (This might also have some interesting implications for Wikidata Mix'n'match, where we see a similar problem when we import a data set that is plural and capitalized and get suboptimal recommended matches.)
 
-Ideally, there would be a one-click module or setting in OpenRefine to automatically make this adjustment for better matching. In the meantime, there is a way to do this within OpenRefine with a Jython module installed locally and invoked as an expression.
+Ideally, there would be a one-click module or setting in OpenRefine to automatically make this adjustment for better matching without requiring an external Python cleanse. Until then, there is a way to do this within OpenRefine with a Jython module installed locally and invoked as an expression. Here's how.
 
 == Solution ==
 There is no built-in solution for this within OpenRefine, but a locally installed CLIPS pattern Python module can be invoked from within OpenRefine with good results. Here's a step by step procedure on how to do that.
