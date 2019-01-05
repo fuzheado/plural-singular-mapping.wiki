@@ -31,9 +31,9 @@ There is no built-in solution for this within OpenRefine, but a locally installe
 # Note the local library directory path for Jython packages (eg. /opt/local/share/java/jython/Lib/site-packages)
 # Invoke a transformation in OpenRefine using an expression in Jython/Python, using the following code instead of just the default "return value"
 
-<nowiki>
-import sys
-sys.path.append('/opt/local/share/java/jython/Lib/site-packages')
-from pattern.text.en import singularize
+<blockquote>
+import sys<br />
+sys.path.append('/opt/local/share/java/jython/Lib/site-packages')<br />
+from pattern.text.en import singularize<br />
 return singularize(value.lower())
-</nowiki>
+</blockquote>
