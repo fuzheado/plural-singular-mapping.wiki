@@ -6,7 +6,7 @@ These are some tests to transform a list of terms from plural to singular so tha
 Summary: For GLAM applications, I had much better results using lowercase/singular terms in reconciliation and describe a way to perform this transformation within OpenRefine using a locally installed python module.
 
 == Background == 
-In the GLAM (galleries, libraries, archives, museums) domain, popular art vocabularies typically use plural (and/or capitalized) terms, such as "Mice" vs "mouse" or "Tapestries" vs "tapestry."
+In the GLAM (galleries, libraries, archives, museums) domain, popular art vocabularies like [https://www.getty.edu/research/tools/vocabularies/aat/ Getty AAT] typically use plural (and/or capitalized) terms, such as "Mice" vs "mouse" or "Tapestries" vs "tapestry."
 
 When these capitalized/plural terms are used in OpenRefine to match/reconcile against Wikidata labels, the results are pretty unsatisfactory as they tend to erroneously match proper nouns, such as titles of artworks or place names rather than the general term we desire.
 
