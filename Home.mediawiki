@@ -32,7 +32,8 @@ There is no built-in solution for this within OpenRefine, but a locally installe
 
 # Install a modern version of the Java SDK locally on your Mac, Windows or Linux machine
 # Install Jython locally
-# Install CLIPS pattern module using Jython via pip or manual download
+#* On a Mac, homebrew or macports is the easiest way, or see http://www.jython.org/downloads.html
+# Install CLIPS pattern module using Jython via pip or manual download (see https://github.com/clips/pattern)
 # Note the local library directory path for Jython packages (eg. /opt/local/share/java/jython/Lib/site-packages)
 # Invoke a transformation in OpenRefine using an expression in Jython/Python, using the following code instead of just the default "return value"
 #* Decide whether you want to modify the existing column of capitalized/plural terms, or generate a new column for reconciliation.
