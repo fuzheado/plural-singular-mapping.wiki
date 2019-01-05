@@ -3,7 +3,7 @@ by Andrew Lih, Wikipedia User:Fuzheado
 == Overview ==
 These are some tests to transform a list of terms from plural to singular so that they can be used in [https://www.wikidata.org/wiki/Wikidata:Tools/OpenRefine OpenRefine] [https://github.com/OpenRefine/OpenRefine/wiki/Reconciliation-Service-API reconciliation] with Wikidata for better matching results.
 
-''Summary: For GLAM applications, I had good results using lowercase/singular terms in OpenRefine when doing Wikidata reconciliation. I describe how to perform this transformation within OpenRefine using a locally installed python module.''
+'''Summary: For GLAM applications, I had good results using lowercase/singular terms in OpenRefine when doing Wikidata reconciliation. I describe how to perform this transformation within OpenRefine using a locally installed python module.'''
 
 == Background == 
 In the GLAM (galleries, libraries, archives, museums) domain, popular art vocabularies like [https://www.getty.edu/research/tools/vocabularies/aat/ Getty AAT] typically use plural (and/or capitalized) terms, such as "Mice" vs "mouse" or "Tapestries" vs "tapestry."
