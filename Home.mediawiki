@@ -1,9 +1,9 @@
 by Andrew Lih, Wikipedia User:Fuzheado
 
 == Overview ==
-These are some tests to transform a list of artistic terms from plural to singular so that they can be used in OpenRefine reconciliation with Wikidata. 
+These are some tests to transform a list of terms from plural to singular so that they can be used in OpenRefine reconciliation with Wikidata for better matching results.
 
-Result: I was able to get much better results using lowercase/singular terms in reconciliation and detail a way to do this within OpenRefine and a locally installed python module.
+Summary: I was able to get much better results using lowercase/singular terms in reconciliation and describe a way to do this within OpenRefine and a locally installed python module.
 
 == Background == 
 In the GLAM (galleries, libraries, archives, museums) domain, popular art vocabularies typically use plural (and/or capitalized) terms, such as "Mice" vs "mouse" or "Tapestries" vs "tapestry."
