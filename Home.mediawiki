@@ -37,6 +37,7 @@ Ideally, there would be a one-click module or setting in OpenRefine to automatic
 There is no built-in solution for this within OpenRefine, but a locally installed CLIPS pattern Python module can be invoked from within OpenRefine with good results. Here's a step by step procedure on how to do that.
 
 # Install a modern version of the Java SDK locally on your Mac, Windows or Linux machine
+#* See https://www.oracle.com/technetwork/java/javase/downloads/jdk11-downloads-5066655.html
 # Install Jython locally
 #* On a Mac, homebrew or macports is the easiest way, or see http://www.jython.org/downloads.html
 # Install CLIPS pattern module using Jython via pip or manual download (see https://github.com/clips/pattern)
