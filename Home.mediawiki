@@ -40,12 +40,14 @@ There is no built-in solution for this within OpenRefine, but a locally installe
 # Install Jython locally
 #* On a Mac, homebrew or macports is the easiest way, or see http://www.jython.org/downloads.html
 # Install CLIPS pattern module using Jython via pip or manual download (see https://github.com/clips/pattern)
-# Note the local library directory path for Jython packages (eg. /opt/local/share/java/jython/Lib/site-packages)
+# Note the local library directory path for Jython packages
+#* On a Mac with macports this should look like /opt/local/share/java/jython/Lib/site-packages
+#* On a Mac with homebrew this should look like /usr/local/Cellar/jython/2.7.1/libexec/Lib/site-packages
 # Invoke a transformation in OpenRefine using an expression in Jython/Python, using the following code instead of just the default "return value"
 #* Decide whether you want to modify the existing column of capitalized/plural terms, or generate a new column for reconciliation.
 #** To transform a column in place, select the downward arrow in the column of capitalized/plural terms, use Edit cells->Transform...
 #** To create a new column, select the downward arrow in the column of capitalized/plural terms, use Edit Column->Add column based on this column...
-#* Select language "Python / Jython." Type the following in the "Expression" box.
+#* Select language "Python / Jython." Type the following in the "Expression" box, using the right path as noted above.
 
 <blockquote>
 import sys<br />
@@ -54,4 +56,4 @@ from pattern.text.en import singularize<br />
 return singularize(value.lower())
 </blockquote>
 
-You should see the transformation operating in the Preview box below the Expression. Hopefully words like "Arches" become "arch." If it fails with an error, check to make sure the directory fed to sys.path.append is correct, as it will search that path for the CLIPS Pattern library. On a Mac using homebrew, the directory may look something like this - /usr/local/Cellar/jython/2.7.1/libexec/Lib/site-packages
+You should see the transformation operating in the Preview box below the Expression. Hopefully words like "Arches" become "arch." If it fails with an error, check to make sure the directory fed to sys.path.append is correct, as it will search that path for the CLIPS Pattern library.
