@@ -12,13 +12,28 @@ For example, using "Boys" in Wikidata reconciliation brings back as top matches:
 * Boys anti-tank rifle
 * Boys, a 1996 film by Stacy Cochran
 
-None of the 25 matches were the desired match of "boy" in Wikidata, Q3010, or "young male human." The issue is two-fold - OpenRefine reconciliation takes upper and lowercase into account, and the plural form may cause a miss in the matching.
+None of the 25 matches were the desired match of "boy" in Wikidata, Q3010, or "young male human." The issue is two-fold – OpenRefine reconciliation takes upper and lowercase into account, so the plural form is causing a miss in Wikidata matching.
 
+A solution to downcase and make the terms singular would likely yield better results but is nontrivial. One cannot simply drop any given "s" to make a word singular (as with the "Mice" vs "mouse" or "Tapestries" vs "tapestry" examples) and downcasing everything may lead to proper nouns matching poorly (such as "Mesquite" vs "mesquite"). However, if we know the vocabulary contains a minimum of proper nouns, the lowerase/singular transformation is likely a net positive.
 
-A solution to downcase and make these singulars would likely yield better results but is nontrivial. One cannot simply drop any given "s" to make a word singular (as with the "Mice" vs "mouse" or "Tapestries" vs "tapestry" examples) and downcasing everything may lead to proper nouns matching poorly (such as "Mesquite" vs "mesquite"). However, if we know the vocabulary contains a minimum of proper nouns, the lowerase/singular transformation is likely a net positive.
+As an experiment, I had a museum keyword set in capitalized/plural form and ran a Python script using the CLIPS pattern Python library (https://www.clips.uantwerpen.be/pattern) to transform them to lowercase/singular. The pattern module does a good job of intelligently turning plural English terms into singular (ie. "scarves" to "scarf"). After running the terms through the transformation (see list.txt in this repo), the results of reconciliation were much improved. On the vast majority of matches, the desired match was in the top three returned results which opens the door to limiting the reconciliation at 10 matches, versus the default 25. This results in Wikidata reconciliation taking less than an hour for 1000 terms, versus more than 2 hours with the terms in their capitalized/plural state. So not only are the matches better, but it helps shorten the time needed for reconciliation.
 
-As an experiment, I had a museum keyword set in capitalized/plural form and ran a Python script using the CLIPS pattern Python library (https://www.clips.uantwerpen.be/pattern) to transform them to lowercase/singular. The results of reconciliation were much improved. On the vast majority of matches, the desired match was in the top three returned results which allows one to cut off the reconciliation at 10 matches, versus the default 25. This resulted in Wikidata reconciliation taking less than an hour, versus more than 2 hours with the terms in their capitalized/plural state. This might also have some interesting implications for Wikidata Mix'n'match, where we see a similar problem when we import a data set that is plural and capitalized and get suboptimal recommended matches.
+(This might also have some interesting implications for Wikidata Mix'n'match, where we see a similar problem when we import a data set that is plural and capitalized and get suboptimal recommended matches.)
 
-Ideally, there would be a module or setting in OpenRefine to automatically make this adjustment for better matching.
+Ideally, there would be a one-click module or setting in OpenRefine to automatically make this adjustment for better matching. In the meantime, there is a way to do this within OpenRefine with a Jython module installed locally and invoked as an expression.
 
 == Solution ==
+There is no built-in solution for this within OpenRefine, but a locally installed CLIPS pattern Python module can be invoked from within OpenRefine with good results. Here's a step by step procedure on how to do that.
+
+# Install a modern version of the Java SDK locally on your Mac, Windows or Linux machine
+# Install Jython locally
+# Install CLIPS pattern module using Jython via pip or manual download
+# Note the local library directory path for Jython packages (eg. /opt/local/share/java/jython/Lib/site-packages)
+# Invoke a transformation in OpenRefine using an expression in Jython/Python, using the following code instead of just the default "return value"
+
+<blockquote>
+import sys
+sys.path.append('/opt/local/share/java/jython/Lib/site-packages')
+from pattern.text.en import singularize
+return singularize(value.lower())
+</blockquote>
