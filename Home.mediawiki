@@ -40,7 +40,8 @@ There is no built-in solution for this within OpenRefine, but a locally installe
 #* See https://www.oracle.com/technetwork/java/javase/downloads/jdk11-downloads-5066655.html
 # Install Jython locally
 #* On a Mac, homebrew or macports is the easiest way, or see http://www.jython.org/downloads.html
-# Install CLIPS pattern module using Jython via pip or manual download (see https://github.com/clips/pattern)
+# Install CLIPS pattern module using Jython via pip or manual download
+#* See https://github.com/clips/pattern
 # Note the local library directory path for Jython packages
 #* On a Mac with macports this should look like /opt/local/share/java/jython/Lib/site-packages
 #* On a Mac with homebrew this should look like /usr/local/Cellar/jython/2.7.1/libexec/Lib/site-packages
