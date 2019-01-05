@@ -43,11 +43,10 @@ There is no built-in solution for this within OpenRefine, but a locally installe
 # Note the local library directory path for Jython packages
 #* On a Mac with macports this should look like /opt/local/share/java/jython/Lib/site-packages
 #* On a Mac with homebrew this should look like /usr/local/Cellar/jython/2.7.1/libexec/Lib/site-packages
-# Invoke a transformation in OpenRefine using an expression in Jython/Python, using the following code instead of just the default "return value"
-#* Decide whether you want to modify the existing column of capitalized/plural terms, or generate a new column for reconciliation.
-#** To transform a column in place, select the downward arrow in the column of capitalized/plural terms, use Edit cells->Transform...
-#** To create a new column, select the downward arrow in the column of capitalized/plural terms, use Edit Column->Add column based on this column...
-#* Select language "Python / Jython." Type the following in the "Expression" box, using the right path as noted above.
+# Invoke a transformation in OpenRefine using an expression in Jython/Python. Decide whether you want to modify the existing column of capitalized/plural terms, or generate a new column for reconciliation.
+#* To transform a column in place, select the downward arrow in the column of capitalized/plural terms, use Edit cells->Transform...
+#* To create a new column, select the downward arrow in the column of capitalized/plural terms, use Edit Column->Add column based on this column... Enter a "New column name."
+# In the popup box, select language "Python / Jython." You should see an "Expression" box with "return value" in it. Delete that line and type/paste the following in the "Expression" box, using the appropriate path as noted above.
 
 <blockquote>
 import sys<br />
