@@ -10,7 +10,7 @@ In the GLAM (galleries, libraries, archives, museums) domain, popular art vocabu
 
 When these capitalized/plural terms are used in OpenRefine to match/reconcile against Wikidata labels, the results are pretty unsatisfactory as they tend to erroneously match proper nouns, such as titles of artworks or place names rather than the general term we desire.
 
-For example, using "Boys" rather than "boy" in Wikidata reconciliation brings back these poor matches:
+For example, using "Boys" rather than "boy" in Wikidata reconciliation brings back these poor matches as the top three results:
 
 * Boys (Summertime Love)
 * Boys anti-tank rifle
