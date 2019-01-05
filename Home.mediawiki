@@ -34,7 +34,7 @@ On the vast majority of terms, the desired match was in the top three returned r
 Ideally, there would be a one-click module or setting in OpenRefine to automatically make this adjustment for better matching without requiring an external Python cleanse. Until then, there is a way to do this within OpenRefine with a Jython module installed locally and invoked as an expression. Here's how.
 
 == Solution ==
-There is no built-in solution for this within OpenRefine, but a locally installed CLIPS pattern Python module can be invoked from within OpenRefine with good results. Here's a step by step procedure on how to do that.
+There is no built-in solution for this within OpenRefine, but a locally installed CLIPS pattern Python module can be invoked from within OpenRefine with good results. Here's a step by step procedure on how to do that. (If you want a standalone script to do lowercase/singular transformation, see this repo for convert-plurals-to-singular.py)
 
 # Install a modern version of the Java SDK locally on your Mac, Windows or Linux machine
 #* See https://www.oracle.com/technetwork/java/javase/downloads/jdk11-downloads-5066655.html
